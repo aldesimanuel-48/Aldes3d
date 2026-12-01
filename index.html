@@ -231,17 +231,26 @@ a{color:#f4dca2}
 
 <script>
 
+
 function openInvitation(){
- document.querySelector('.garden').classList.add('opened');
+ const garden=document.querySelector('.garden');
+
+ garden.classList.add('opened');
 
  setTimeout(function(){
-  document.getElementById('details').style.display='block';
-  document.getElementById('details').scrollIntoView({
-   behavior:'smooth'
-  });
- },1500);
-}
+  garden.classList.add('entered');
 
+  setTimeout(function(){
+   garden.style.display='none';
+
+   const details=document.getElementById('details');
+   details.style.display='block';
+   details.scrollIntoView({behavior:'smooth'});
+  },1200);
+
+ },2000);
+}
+Dee
  
 const wedding=new Date('2026-12-15T10:00:00+08:00').getTime();
 function updateCountdown(){
