@@ -6,6 +6,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wedding Aldes & Vina</title>
 
+/* GERBANG TAMAN 3D */
+.gate3d{
+ position:absolute;
+ inset:0;
+ display:flex;
+ perspective:1200px;
+ z-index:3;
+ pointer-events:none;
+}
+.gate3d .wing{
+ width:50%;
+ height:100%;
+ background:
+ linear-gradient(90deg,#183c26,#456d3d,#183c26);
+ border:5px solid #c6a45f;
+ box-shadow:inset 0 0 25px #071b10;
+ position:relative;
+ transition:transform 2s cubic-bezier(.7,0,.2,1);
+}
+.gate3d .wing:before{
+ content:"❀  ❀  ❀";
+ position:absolute;
+ top:40%;
+ width:100%;
+ text-align:center;
+ color:#e8d49b;
+ font-size:25px;
+ text-shadow:0 0 12px #fff;
+}
+.gate3d .left{
+ transform-origin:left center;
+ border-radius:0 25px 25px 0;
+}
+.gate3d .right{
+ transform-origin:right center;
+ border-radius:25px 0 0 25px;
+}
+.garden.opened .left{
+ transform:rotateY(-105deg);
+}
+.garden.opened .right{
+ transform:rotateY(105deg);
+}
+.content{
+ position:relative;
+ z-index:4;
+}
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{
@@ -110,6 +158,11 @@ a{color:#f4dca2}
 <body>
 
 <section class="garden">
+ 
+<div class="gate3d">
+ <div class="wing left"></div>
+ <div class="wing right"></div>
+</div>
  <div class="content">
   <div class="flower">🌿 🌸 🌿</div>
   <p class="small">THE WEDDING CELEBRATION</p>
@@ -167,10 +220,19 @@ a{color:#f4dca2}
 </section>
 
 <script>
+
 function openInvitation(){
- document.getElementById('details').style.display='block';
- document.getElementById('details').scrollIntoView({behavior:'smooth'});
+ document.querySelector('.garden').classList.add('opened');
+
+ setTimeout(function(){
+  document.getElementById('details').style.display='block';
+  document.getElementById('details').scrollIntoView({
+   behavior:'smooth'
+  });
+ },1500);
 }
+
+ 
 const wedding=new Date('2026-12-15T10:00:00+08:00').getTime();
 function updateCountdown(){
  let distance=wedding-Date.now();
